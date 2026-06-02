@@ -1,0 +1,29 @@
+{
+  "project_info": {
+    "project_number": "663498319861",
+    "project_id": "asfa-fashion",
+    "storage_bucket": "asfa-fashion.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:663498319861:android:c5ac61e059a7f71434a2bc",
+        "android_client_info": {
+          "package_name": "com.example.asfa_fashion"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyBbBKWB_45e17lEA6r_PxRLJIv3WlTgn9Y"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}

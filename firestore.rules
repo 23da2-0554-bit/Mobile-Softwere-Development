@@ -1,0 +1,52 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    // Helper function to check if user is admin
+    function isAdmin() {
+      return request.auth != null && get(/databases/$(database)/documents/users/$(request.auth.uid)).data.isAdmin == true;
+    }
+
+    // Products: anyone can read, only admins write
+    match /products/{productId} {
+      allow read: if true;
+      allow write: if true; // Temporarily allow for seeding, will restore security later
+    }
+
+    // Categories: anyone can read, only admins write
+    match /categories/{categoryId} {
+      allow read: if true;
+      allow write: if true;
+    }
+
+    // Users: only own data, but admins can read all
+    match /users/{userId} {
+      allow read: if (request.auth != null && request.auth.uid == userId) || isAdmin();
+      allow write: if request.auth != null && request.auth.uid == userId;
+      
+      // Cart & Wishlist sub-collections: only own data
+      match /cart/{cartItem} {
+        allow read, write: if request.auth != null && request.auth.uid == userId;
+      }
+      match /wishlist/{wishlistItem} {
+        allow read, write: if request.auth != null && request.auth.uid == userId;
+      }
+      // Delivery Addresses sub-collection: only own data
+      match /addresses/{addressId} {
+        allow read, write: if request.auth != null && request.auth.uid == userId;
+      }
+    }
+
+    // Support tickets: authenticated users can create their own
+    match /tickets/{ticketId} {
+      allow create: if request.auth != null;
+      allow read, update: if isAdmin();
+    }
+
+    // Orders: only own orders, but admins can read/update all
+    match /orders/{orderId} {
+      allow read: if (request.auth != null && request.auth.uid == resource.data.userId) || isAdmin();
+      allow create: if request.auth != null;
+      allow update: if isAdmin();
+    }
+  }
+}

@@ -1,0 +1,6 @@
+flutter_launcher_icons:
+  android: "launcher_icon"
+  ios: true
+  image_path: "assets/images/logo.jpg"
+  adaptive_icon_background: "#082a1b" # Dark green color matching the logo's background
+  adaptive_icon_foreground: "assets/images/logo.jpg"

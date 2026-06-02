@@ -1,0 +1,30 @@
+{
+  "flutter": {
+    "platforms": {
+      "android": {
+        "default": {
+          "projectId": "asfa-fashion",
+          "appId": "1:663498319861:android:c5ac61e059a7f71434a2bc",
+          "fileOutput": "android/app/google-services.json"
+        }
+      },
+      "dart": {
+        "lib/firebase_options.dart": {
+          "projectId": "asfa-fashion",
+          "configurations": {
+            "android": "1:663498319861:android:c5ac61e059a7f71434a2bc",
+            "ios": "1:663498319861:ios:b49f8090884dba7134a2bc",
+            "web": "1:663498319861:web:a801a76d0292497b34a2bc"
+          }
+        }
+      }
+    }
+  },
+  "firestore": {
+    "rules": "firestore.rules",
+    "indexes": "firestore.indexes.json"
+  },
+  "storage": {
+    "rules": "storage.rules"
+  }
+}
